@@ -171,8 +171,8 @@ internal fun ChatSettingsContent(
                         cardBorder = border,
                         agyStatus = agentStatuses.firstOrNull { it.agent == ai.antigem.domain.model.AgentKind.AGY },
                         agyAuth = agyAuth,
-                        isBridgeOnline = vm.isBridgeOnline.homeValue(),
-                        isHubOnline = vm.isServerOnline.homeValue(),
+                        isBridgeOnline = vm.isBridgeOnline.homeValue() == true,
+                        isHubOnline = vm.isServerOnline.homeValue() == true,
                         claude = claudeDeps,
                         onOpenSection = { target -> nav.open(target) }
                     )
