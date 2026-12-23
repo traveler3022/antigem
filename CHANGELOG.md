@@ -1,13 +1,95 @@
 # AntiGem changelog
 
-Every change in every AntiGem release, newest first: the stable releases and the betas before them (marked *beta*).
+Every change in every AntiGem release, newest first. Prereleases are marked *alpha* or *beta*.
 This file is made from the history of `version.json` by `scripts/changelog_history.py` after each release: don't
 edit it by hand.
 
 For what the app can do today, see the [README](README.md) and the [docs](https://antigem.github.io/docs/). The whole
 documentation as one text file, for AI tools: [llms-full.txt](https://antigem.github.io/llms-full.txt).
 
-## 2.0.9 · 2026-12-16
+## 3.0.0-beta.5 (beta) · 2026-12-23
+
+1. Added Storage Analyzer to the file explorer. Open Files → Places → Storage Analyzer to find large files and folders, see what grew since your last scan and move unwanted items to the Recycle bin
+2. Added Settings → Battery & background. Choose how long AntiGem keeps the phone awake for active work, manage battery optimization and control whether the screen stays on during replies
+3. Improved background reliability for agent replies, Teams, Jarvis tasks and Read Aloud when the screen is off or you switch apps
+4. Fixed Codex startup failures caused by missing OpenSSL libraries on older Termux installations. Open Settings → Agents → Codex → Account & CLI and tap Check for updates to repair an existing installation
+5. Fixed Shizuku shell commands and Virtual screen timing out on some Infinix, Tecno and Itel phones
+6. Chat now shows intermediate nonzero command exits and searches with no matches in amber. Step summaries count these separately from failures
+7. Made the sidebar Settings and three-dot icons easier to see. The + menu in chat is narrower and shows one icon and one short label per attachment option
+8. Fixed the Half-moon handle shape. Try opening and closing the switcher in Settings → Chat & navigation → Navigation pills → Main pill & icons
+9. Fixed Settings titles overlapping content while scrolling and improved previews for Text size, Custom fonts, Sidebar, Chat links and navigation pills
+10. Fixed Update Linux system disappearing briefly when returning to Terminal. Linux desktop, Termux:API, Device access and other Settings pages now show controls sooner while status checks run in the background
+
+## 3.0.0-beta.4 (beta) · 2026-12-22
+
+1. Added a customizable bottom navigation bar. Pin and reorder your favorite pages in Settings → Chat & navigation → Bottom navigation
+2. Fixed a database version mismatch that could prevent Teams from opening after an update. Your existing chats and team data are preserved
+3. Network Interceptor now checks its engine at startup and automatically repairs it if a terminal package update replaced it
+
+## 3.0.0-beta.3 (beta) · 2026-12-22
+
+1. Follow Teams members’ tool calls, thinking and elapsed time live. Group chats now show avatars and group messages by sender
+2. Expand a member’s sessions in the sidebar to browse them in read-only mode, or review the work behind a reply. Long histories now load in pages to reduce memory use
+3. Pick or create variables directly in the context editor, get suggestions as you type and preview your draft
+4. Preview pet actions with buttons that stay visible
+5. Fixed missing live replies and flickering in Antigravity chats when loading conversation history
+6. Antigravity and Codex commands now stay visible when they move to the background. You can also stop detached Antigravity tasks
+7. OpenCode now restores active shells after reconnecting, tracks when they exit and lets you stop individual shells
+8. Fixed plain web links picking up adjacent Chinese, Japanese or Korean text, trailing punctuation and Markdown formatting
+9. Fixed a chat crash caused by empty inline LaTeX expressions
+10. The Antigravity custom provider option is temporarily hidden from Settings, search and the built-in guide
+
+## 3.0.0-beta.2 (beta) · 2026-12-21
+
+1. Customize your chat background in Settings → Appearance → Chat wallpaper. Preview 18 built-in scenes, follow light and dark mode, or choose your own photo. Adjust the fade or soften your photo
+2. Type /antigem followed by a question in chat to get help with settings, shortcuts and troubleshooting from the built-in guide for your version of AntiGem
+3. Choose and test voices from Fish Audio, ElevenLabs or a custom API in Settings → Chat & navigation → Read aloud. Chat and Jarvis can use separate voices and providers
+4. Read aloud now loads the next part of a reply while you listen and caches online audio so you can skip back or replay it without another API request during the same session
+5. A counter appears in chat when commands run for more than five seconds. Tap it to see each command, its status and elapsed time, or stop it where supported
+6. Open the current agent's settings directly from the chat controls menu
+7. The model picker is now centered and takes up at most half the window height
+8. Fixed missing Codex questions so you can answer while Codex works or after it finishes. Tap an agent question's heading to collapse or expand it without losing your selections or typed answers
+9. Chats now reconnect after a dropped connection and catch up on missed replies when you return to the app. Fixed Antigravity chats getting stuck after sending a message
+10. Screenshots and other images returned by tools now stay grouped with the surrounding agent steps
+11. Fixed large OpenCode screenshots failing to load. Expand the tool card to load the full image and tap to retry if needed
+12. Settings search now keeps results visible and accepts new searches while the index refreshes
+
+## 3.0.0-beta.1 (beta) · 2026-12-20
+
+1. First AntiGem v3 beta with a redesigned UI across the app
+2. Added opt-in Liquid Glass with blur, saturation, refraction, and tint controls and a live preview in Settings → Appearance → Glass & motion
+3. Added Custom fonts in Settings → Appearance → Custom fonts to set separate fonts for the app, chat, code editor, and terminal
+4. Updated Navigation pills in Settings → Chat & navigation → Navigation pills with six edge handle styles, four expansion layouts, idle opacity, independent handle and icon sizing, and three clear tap modes
+5. Added two-way realtime voice calls for Codex directly from chat
+6. Added Codex turn steering to the message queue (steer an active turn from a queued message or directly from the composer in Settings → Chat & navigation → Message queue), and fixed sending queued messages while an agent is busy
+7. Added GitLab integration in Settings → Connections → GitLab (OAuth or token sign-in, git identity, repositories, self-hosted GitLab support, and Jarvis GitLab tools), enabled GitHub and GitLab CLI support in Ubuntu chroot, and updated repository cloning to switch between GitHub and GitLab
+8. Restored background YouTube and media playback in the built-in browser with notification and lock-screen Play/Pause/Next/Previous/Seek controls
+9. Added Gemini API key support for Antigravity in Settings → Agents → Antigravity → Custom provider (experimental)
+10. Added OpenCode web mode (Browser access from chat controls) with one-time sign-in links
+11. Replaced the custom rootfs installer with the official Termux bootstrap (SHA-256 verified) with selectable packages, Zsh autosuggestions and syntax highlighting, an interactive installation terminal, and retry without re-downloading
+12. Added monthly Termux system update reminders and manual Update Linux system in Settings → Terminal, running in an interactive terminal overlay that can be minimized to a floating icon
+13. Added opt-in Context variables in Settings → Agents → Global context with built-in date/time/language variables, custom text variables, and async Bash script variables with preview
+14. Added project-wide Find in Files in the IDE project drawer with match highlighting when opening results and replacement previews
+15. Fixed Claude Code chats not restoring live turns: reopening a running chat now restores the latest prompt, partial reply, and pending approvals and resumes streaming
+16. Improved local server recovery after Android kills background processes: automatically recovers exited servers and the Antigravity hub on return to foreground while respecting manual stops
+17. Fixed freezes when importing large shared chats (disk streaming, paginated previews, progress, and cancel) and prevented false Antigravity stopped errors during uploads or brief bridge disconnects
+18. Fixed OpenCode compacting notices getting stuck, failed or aborted compactions showing as summary cards, and notices leaking across switched chats
+19. Reduced out-of-memory crashes in long chats and fixed Codex chat/thread display issues and DeepSeek Harness history loading
+20. Fixed reply text direction so English and Arabic messages read naturally regardless of app language, kept code blocks left-to-right, fixed Copy to copy only reply text without thinking or tool calls, and supported Markdown media paths with spaces or angle brackets
+21. Normalized Android paths (/data/user/0) in the local Termux environment and stabilized the chat project chooser at startup across all enabled agents
+22. Plugins now refresh MCP schemas automatically after updates and show clearer errors when missing approval cancels an install or update
+23. Fixed a UI focus crash when removing focused views in lists, fixed sidebar lag when opening Settings, and fixed floating text selection and navigation pill positioning in right-to-left (Arabic) layouts
+
+## 3.0.0-alpha.2 (alpha) · 2026-12-23
+
+1. Added more options to Settings. The update is still in progress.
+
+## 3.0.0-alpha.1 (alpha) · 2026-12-17
+
+1. First AntiGem v3 alpha preview (installs side-by-side as Alpha / ai.antialp)
+2. Improved chat screen,sidebar(setting is in partial pending)
+
+## 2.0.9 · 2026-12-23
 
 1. This is the final update for AntiGem v2: development is now shifting to AntiGem v3 (alpha testing starting soon), and the next update will go straight to v3
 2. Queue follow-up messages while any agent is replying. Edit, reorder or remove messages, pause the queue, or send each one manually
@@ -49,7 +131,7 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 38. Fixed an error when the connection to the agent bridge closed while a request was finishing
 39. Security hardening: prevented git argument injection and diff path traversal in the bridge, added size limits and staged extraction for archive installs and conversation restores, and updated the bridge and netcap Go toolchain to 1.26.12
 
-## 2.0.9-beta.7 (beta) · 2026-12-16
+## 2.0.9-beta.7 (beta) · 2026-12-17
 
 1. Fixed crashes that could happen when AntiGem ran out of memory while loading long Antigravity chats, displaying large images or using the browser
 2. Chats now load smaller image previews in the background so scrolling stays responsive. Antigravity shows previews of long notices and task results and frees memory when a reply finishes
